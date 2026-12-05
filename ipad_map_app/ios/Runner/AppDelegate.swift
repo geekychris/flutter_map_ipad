@@ -9,7 +9,11 @@ import GoogleMaps
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     GeneratedPluginRegistrant.register(with: self)
-    GMSServices.provideAPIKey("AIzaSyCRMoN0l3o08z1QnyjTHOpLN2Ckk0f3bQA")
+    guard let apiKey = Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String,
+          !apiKey.isEmpty, apiKey != "$(GMS_API_KEY)" else {
+      fatalError("GMS_API_KEY is not set: copy ios/Flutter/Secrets.xcconfig.example to Secrets.xcconfig and set it.")
+    }
+    GMSServices.provideAPIKey(apiKey)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
