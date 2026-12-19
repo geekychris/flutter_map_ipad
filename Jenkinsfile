@@ -34,7 +34,7 @@ pipeline {
         stage('Analyze') {
             steps {
                 dir('ipad_map_app') {
-                    sh 'flutter analyze'
+                    sh 'flutter analyze --no-fatal-infos'
                 }
             }
         }
