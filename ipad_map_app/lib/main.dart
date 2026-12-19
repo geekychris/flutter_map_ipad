@@ -20,8 +20,16 @@ class MyApp extends StatelessWidget {
   }
 }
 
+typedef MapBuilder = Widget Function(
+  CameraPosition initialPosition,
+  MapCreatedCallback onMapCreated,
+);
+
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  /// [mapBuilder] lets tests replace the platform GoogleMap view.
+  const MapScreen({super.key, this.mapBuilder});
+
+  final MapBuilder? mapBuilder;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -46,15 +54,25 @@ class _MapScreenState extends State<MapScreen> {
     mapController.animateCamera(CameraUpdate.newLatLng(_paris));
   }
 
+  static Widget _defaultMapBuilder(
+    CameraPosition initialPosition,
+    MapCreatedCallback onMapCreated,
+  ) {
+    return GoogleMap(
+      initialCameraPosition: initialPosition,
+      onMapCreated: onMapCreated,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Chris Mega Maps App')),
       body: Stack(
         children: [
-          GoogleMap(
-            initialCameraPosition: _initialPosition,
-            onMapCreated: (GoogleMapController controller) {
+          (widget.mapBuilder ?? _defaultMapBuilder)(
+            _initialPosition,
+            (GoogleMapController controller) {
               mapController = controller;
             },
           ),

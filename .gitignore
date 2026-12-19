@@ -1,0 +1,14 @@
+# Build output: never commit binaries
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+Pods/
+DerivedData/
+*.app
+*.ipa
+*.dSYM
+*.dSYM.zip
+# Local secrets (Maps API key)
+ipad_map_app/ios/Flutter/Secrets.xcconfig
+.DS_Store

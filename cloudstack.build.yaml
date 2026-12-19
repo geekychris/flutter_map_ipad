@@ -1,4 +1,3 @@
-# A Flutter (Dart) iPad experiment. Jenkins pr-check has no Flutter SDK and the
-# app targets iOS through CocoaPods, so CI does not build it: pr-check reports
-# "can't build here" instead of failing.
-cannotBuild: Flutter iPad app (Flutter SDK, Xcode and CocoaPods); the Linux Jenkins image has no Flutter toolchain
+# Jenkins pr-check builds this repo on the m1-macos agent via the root
+# Jenkinsfile (Flutter SDK, Xcode and CocoaPods are installed there).
+{}
